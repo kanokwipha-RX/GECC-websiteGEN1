@@ -7,6 +7,10 @@ window.GECCPublic = (() => {
   const safe=s=>esc(String(s??''));
   const defaults={albums:[
     {
+      title:'learn&share 21 ธันวาคม 2569',date:'2026-12-21',description:'',status:'published',
+      images:Array.from({length:111},(_,i)=>({src:'assets/gallery/gallery-2026-12-21-'+String(i+1).padStart(3,'0')+'.jpg',alt:'learn&share 21 ธันวาคม 2569 ภาพที่ '+(i+1)}))
+    },
+    {
       title:'ภาพกิจกรรม 20 พฤศจิกายน 2569',date:'2026-11-20',description:'',status:'published',
       images:Array.from({length:30},(_,i)=>({src:'assets/gallery/gallery-2026-11-20-'+String(i+1).padStart(2,'0')+'.jpg',alt:'ภาพกิจกรรม 20 พฤศจิกายน 2569 ภาพที่ '+(i+1)}))
     },
