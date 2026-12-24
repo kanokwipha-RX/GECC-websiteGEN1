@@ -207,7 +207,7 @@ function feature_routes(string $route,string $method,?array $actor): void {
         $tone=trim((string)($v->tone??''));
         $note=trim((string)($v->note??''));
         if($unitId===''||!preg_match('/^[a-zA-Z0-9_-]{1,32}$/D',$unitId))fail(400,'รหัสหน่วยบริการไม่ถูกต้อง');
-        if(!in_array($tone,['green','orange','yellow','red','amber','wait'],true))fail(400,'สถานะไม่ถูกต้อง');
+        if(!in_array($tone,['green','lime','orange','yellow','red','amber','wait'],true))fail(400,'สถานะไม่ถูกต้อง');
         if(mb_strlen($note)>120)fail(400,'ข้อความสถานะยาวเกินไป (สูงสุด 120 ตัวอักษร)');
         reply(tx(function()use($unitId,$tone,$note,$actor){
             [$s,$r]=state(true);

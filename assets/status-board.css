@@ -12,10 +12,10 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Top 4 KPI boxes */
+/* Top 5 KPI boxes */
 .sb-kpis {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 10px;
 }
@@ -38,10 +38,12 @@
   border-color: #0b3c49;
   box-shadow: 0 0 0 2px rgba(11, 60, 73, 0.14);
 }
-.sb-kpi.kpi-green  { border-left: 4px solid #16a34a; }
+.sb-kpi.kpi-green  { border-left: 4px solid #15803d; }
+.sb-kpi.kpi-lime   { border-left: 4px solid #86efac; }
 .sb-kpi.kpi-orange { border-left: 4px solid #ea580c; }
 .sb-kpi.kpi-yellow { border-left: 4px solid #eab308; }
 .sb-kpi.kpi-red    { border-left: 4px solid #dc2626; }
+.sb-kpi-pct.lime   { color: #16a34a; }
 .sb-kpi-pct.orange { color: #c2410c; }
 .sb-kpi-pct.yellow { color: #a16207; }
 .sb-kpi-pct.red    { color: #b91c1c; }
@@ -119,7 +121,8 @@
   display: inline-block;
   border: 1.5px solid transparent;
 }
-.sb-sw.green  { background: #dff5e8; border-color: #16a34a; }
+.sb-sw.green  { background: #d1fae5; border-color: #15803d; }
+.sb-sw.lime   { background: #f0fdf4; border-color: #86efac; }
 .sb-sw.orange { background: #ffedd5; border-color: #ea580c; }
 .sb-sw.yellow { background: #fef9c3; border-color: #eab308; }
 .sb-sw.red    { background: #fee2e2; border-color: #dc2626; }
@@ -273,7 +276,8 @@
 .sb-row.is-readonly {
   cursor: default;
 }
-.sb-row.tone-green  { background: #dff5e8; border-color: #86efac; }
+.sb-row.tone-green  { background: #d1fae5; border-color: #6ee7b7; }
+.sb-row.tone-lime   { background: #f0fdf4; border-color: #bbf7d0; }
 .sb-row.tone-orange { background: #ffedd5; border-color: #fdba74; }
 .sb-row.tone-yellow { background: #fef9c3; border-color: #fde047; }
 .sb-row.tone-red    { background: #fee2e2; border-color: #fca5a5; }
@@ -318,6 +322,7 @@
   color: #ffffff;
 }
 .sb-pill.green  { background: #15803d; color: #ffffff; }
+.sb-pill.lime   { background: #bbf7d0; color: #14532d; border: 1px solid #86efac; }
 .sb-pill.orange { background: #ea580c; color: #ffffff; }
 .sb-pill.yellow { background: #facc15; color: #422006; }
 .sb-pill.red    { background: #dc2626; color: #ffffff; }
@@ -405,7 +410,7 @@
 }
 .sb-pick-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
 }
 .sb-pick-btn {
@@ -505,6 +510,7 @@
 }
 
 @media (max-width: 1180px) {
+  .sb-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
