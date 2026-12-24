@@ -129,7 +129,7 @@
     u22: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     u21: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     u15: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
-    u36: { tone: 'orange', note: 'กำลังจัดทำ' },
+    u36: { tone: 'green',  note: 'ส่งเอง' },
     u35: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
     // กลุ่ม 6 (7)
     u10: { tone: 'green',  note: 'กดส่งแล้ว' },
@@ -158,8 +158,8 @@
     h19: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
     h22: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
     // กลุ่ม 10 (5)
-    h14: { tone: 'orange', note: 'กำลังจัดทำ' },
-    h07: { tone: 'orange', note: 'กำลังจัดทำ' },
+    h14: { tone: 'green',  note: 'ส่งเอง' },
+    h07: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     h20: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     h21: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     h10: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' }
@@ -561,6 +561,7 @@
         <div class="sb-chips">
           ${[
             ['กดส่งแล้ว', 'green'],
+            ['ส่งเอง', 'green'],
             ['พร้อมส่ง', 'lime'],
             ['อยู่ระหว่างอัปโหลดขึ้นระบบ', 'orange'],
             ['กำลังจัดทำ', 'orange'],
