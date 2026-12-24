@@ -38,6 +38,13 @@
   border-color: #0b3c49;
   box-shadow: 0 0 0 2px rgba(11, 60, 73, 0.14);
 }
+.sb-kpi.kpi-green  { border-left: 4px solid #16a34a; }
+.sb-kpi.kpi-orange { border-left: 4px solid #ea580c; }
+.sb-kpi.kpi-yellow { border-left: 4px solid #eab308; }
+.sb-kpi.kpi-red    { border-left: 4px solid #dc2626; }
+.sb-kpi-pct.orange { color: #c2410c; }
+.sb-kpi-pct.yellow { color: #a16207; }
+.sb-kpi-pct.red    { color: #b91c1c; }
 .sb-kpi-top {
   display: flex;
   align-items: baseline;
@@ -112,10 +119,10 @@
   display: inline-block;
   border: 1.5px solid transparent;
 }
-.sb-sw.green { background: #dff5e8; border-color: #10b981; }
-.sb-sw.amber { background: #fef2d4; border-color: #f59e0b; }
-.sb-sw.wait  { background: #e0edff; border-color: #3b82f6; }
-.sb-sw.red   { background: #fde6e4; border-color: #ef4444; }
+.sb-sw.green  { background: #dff5e8; border-color: #16a34a; }
+.sb-sw.orange { background: #ffedd5; border-color: #ea580c; }
+.sb-sw.yellow { background: #fef9c3; border-color: #eab308; }
+.sb-sw.red    { background: #fee2e2; border-color: #dc2626; }
 
 .sb-controls {
   display: flex;
@@ -266,10 +273,10 @@
 .sb-row.is-readonly {
   cursor: default;
 }
-.sb-row.tone-green { background: #e3f6ec; border-color: #b7e8cf; }
-.sb-row.tone-amber { background: #fef3d6; border-color: #f7d78a; }
-.sb-row.tone-wait  { background: #e3efff; border-color: #b9d5ff; }
-.sb-row.tone-red   { background: #fde8e6; border-color: #f7c0bc; }
+.sb-row.tone-green  { background: #dff5e8; border-color: #86efac; }
+.sb-row.tone-orange { background: #ffedd5; border-color: #fdba74; }
+.sb-row.tone-yellow { background: #fef9c3; border-color: #fde047; }
+.sb-row.tone-red    { background: #fee2e2; border-color: #fca5a5; }
 
 .sb-row-left {
   display: flex;
@@ -310,13 +317,10 @@
   flex-shrink: 0;
   color: #ffffff;
 }
-.sb-pill.ready { background: #15803d; }
-.sb-pill.check { background: #0f766e; }
-.sb-pill.fix   { background: #0369a1; }
-.sb-pill.amber { background: #c2410c; }
-.sb-pill.wait  { background: #1d4ed8; }
-.sb-pill.red   { background: #b91c1c; }
-.sb-pill.muted { background: #64748b; }
+.sb-pill.green  { background: #15803d; color: #ffffff; }
+.sb-pill.orange { background: #ea580c; color: #ffffff; }
+.sb-pill.yellow { background: #facc15; color: #422006; }
+.sb-pill.red    { background: #dc2626; color: #ffffff; }
 
 .sb-foot {
   margin-top: 8px;

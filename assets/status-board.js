@@ -13,7 +13,7 @@
     { id: 10, name: 'กลุ่มที่ 10 กลุ่มโรงพยาบาล' }
   ];
 
-  // Official display order & concise names per group (56 units total)
+  // Official display order & concise names per group (55 units total)
   const UNIT_CATALOG = [
     // กลุ่ม 1 (6)
     { id: 'u01', team: 1, short: 'ปกครอง อ.กันทรลักษ์', full: 'ที่ทำการปกครองอำเภอกันทรลักษ์' },
@@ -54,13 +54,13 @@
     { id: 'u36', team: 5, short: 'สถานีรถไฟศรีสะเกษ', full: 'สถานีรถไฟศรีสะเกษ' },
 
     // กลุ่ม 6 (7)
-    { id: 'u23', team: 6, short: 'สนง.ป้องกันฯ สาธารณภัย', full: 'สำนักงานป้องกันและบรรเทาสาธารณภัยจังหวัดศรีสะเกษ' },
     { id: 'u10', team: 6, short: 'ศูนย์ดำรงธรรมจังหวัด', full: 'ศูนย์ดำรงธรรมจังหวัดศรีสะเกษ' },
-    { id: 'u25', team: 6, short: 'สนง.สถิติจังหวัด', full: 'สำนักงานสถิติจังหวัดศรีสะเกษ' },
-    { id: 'u26', team: 6, short: 'สนง.พัฒนาชุมชนจังหวัด', full: 'สำนักงานพัฒนาชุมชนจังหวัดศรีสะเกษ' },
-    { id: 'u27', team: 6, short: 'สนง.วัฒนธรรมจังหวัด', full: 'สำนักงานวัฒนธรรมจังหวัดศรีสะเกษ' },
     { id: 'u28', team: 6, short: 'สนง.พระพุทธศาสนาจังหวัด', full: 'สำนักงานพระพุทธศาสนาจังหวัดศรีสะเกษ' },
     { id: 'u33', team: 6, short: 'สนง.สรรพากรพื้นที่ศรีสะเกษ', full: 'สำนักงานสรรพากรพื้นที่ศรีสะเกษ' },
+    { id: 'u23', team: 6, short: 'สนง.ป้องกันฯ สาธารณภัย', full: 'สำนักงานป้องกันและบรรเทาสาธารณภัยจังหวัดศรีสะเกษ' },
+    { id: 'u27', team: 6, short: 'สนง.วัฒนธรรมจังหวัด', full: 'สำนักงานวัฒนธรรมจังหวัดศรีสะเกษ' },
+    { id: 'u25', team: 6, short: 'สนง.สถิติจังหวัด', full: 'สำนักงานสถิติจังหวัดศรีสะเกษ' },
+    { id: 'u26', team: 6, short: 'สนง.พัฒนาชุมชนจังหวัด', full: 'สำนักงานพัฒนาชุมชนจังหวัดศรีสะเกษ' },
 
     // กลุ่ม 7 (5)
     { id: 'h18', team: 7, short: 'รพ.เมืองจันทร์', full: 'โรงพยาบาลเมืองจันทร์' },
@@ -77,8 +77,8 @@
     { id: 'h01', team: 8, short: 'รพ.ศรีสะเกษ (รพ.ศูนย์)', full: 'โรงพยาบาลศรีสะเกษ (โรงพยาบาลศูนย์)' },
 
     // กลุ่ม 9 (5)
-    { id: 'h12', team: 9, short: 'รพ.ห้วยทับทัน', full: 'โรงพยาบาลห้วยทับทัน' },
     { id: 'h05', team: 9, short: 'รพ.ขุขันธ์', full: 'โรงพยาบาลขุขันธ์' },
+    { id: 'h12', team: 9, short: 'รพ.ห้วยทับทัน', full: 'โรงพยาบาลห้วยทับทัน' },
     { id: 'h06', team: 9, short: 'รพ.ไพรบึง', full: 'โรงพยาบาลไพรบึง' },
     { id: 'h19', team: 9, short: 'รพ.เบญจลักษ์', full: 'โรงพยาบาลเบญจลักษ์เฉลิมพระเกียรติ ๘๐ พรรษา' },
     { id: 'h22', team: 9, short: 'รพ.ศิลาลาด', full: 'โรงพยาบาลศิลาลาด' },
@@ -91,54 +91,72 @@
     { id: 'h10', team: 10, short: 'โรงพยาบาลอุทุมพรพิสัย', full: 'โรงพยาบาลอุทุมพรพิสัย' }
   ];
 
-  // Verified manual status overrides provided by coordinator (also seeded on server)
+  // เกณฑ์สีใหม่:
+  // green  (เขียว ✅)  = ส่งแล้ว / กดส่งเรียบร้อย
+  // orange (ส้ม ⏳)   = พร้อมส่ง / รอส่ง / ปรับเพิ่มเติม / รอแก้ไข / รอตรวจ / อยู่ระหว่างการอัพ
+  // yellow (เหลือง 🔰) = ตรวจแล้ว / ส่งแก้ไข
+  // red    (แดง ⛔)    = ยังไม่ดำเนินการ / กำลังจัดทำ
   const SEED_OVERRIDES = {
-    // กลุ่ม 4 (ตัด สนง.ยุติธรรมออก; สนง.จัดหางาน กดส่งเรียบร้อย ที่เหลือ อัพไม่ครบ)
-    u17: { tone: 'green', note: 'กดส่งเรียบร้อย' },
-    u16: { tone: 'green', note: 'อัพไม่ครบ' },
-    u18: { tone: 'green', note: 'อัพไม่ครบ' },
-    u19: { tone: 'green', note: 'อัพไม่ครบ' },
-    u32: { tone: 'green', note: 'อัพไม่ครบ' },
+    // กลุ่ม 4
+    u17: { tone: 'green',  note: 'กดส่งเรียบร้อย' },
+    u16: { tone: 'orange', note: 'อัพไม่ครบ' },
+    u18: { tone: 'orange', note: 'อัพไม่ครบ' },
+    u19: { tone: 'orange', note: 'อัพไม่ครบ' },
+    u32: { tone: 'orange', note: 'อัพไม่ครบ' },
     // กลุ่ม 5
-    u20: { tone: 'green', note: 'ปรับเพิ่มเติม' },
-    u22: { tone: 'green', note: 'รอแก้ไข' },
-    u21: { tone: 'green', note: 'รอแก้ไข' },
-    u35: { tone: 'red',   note: 'ยังไม่ดำเนินการ' },
-    u15: { tone: 'amber', note: 'ตรวจแล้ว / ส่งแก้ไข' },
-    u36: { tone: 'red',   note: 'กำลังจัดทำ' },
+    u20: { tone: 'orange', note: 'ปรับเพิ่มเติม' },
+    u22: { tone: 'orange', note: 'รอแก้ไข' },
+    u21: { tone: 'orange', note: 'รอแก้ไข' },
+    u35: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
+    u15: { tone: 'yellow', note: 'ตรวจแล้ว / ส่งแก้ไข' },
+    u36: { tone: 'red',    note: 'กำลังจัดทำ' },
+    // กลุ่ม 6 (ส่งใบสมัครแล้ว 5 หน่วย + อยู่ระหว่างดำเนินการในระบบ 2 หน่วย)
+    u10: { tone: 'green',  note: 'ส่งใบสมัครแล้ว' },
+    u28: { tone: 'green',  note: 'ส่งใบสมัครแล้ว' },
+    u33: { tone: 'green',  note: 'ส่งใบสมัครแล้ว' },
+    u23: { tone: 'green',  note: 'ส่งใบสมัครแล้ว' },
+    u27: { tone: 'green',  note: 'ส่งใบสมัครแล้ว' },
+    u25: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการในระบบ' },
+    u26: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการในระบบ' },
     // กลุ่ม 7
-    h18: { tone: 'green', note: 'ครบแล้ว / รอกดส่ง' },
-    h03: { tone: 'green', note: 'รอครบ / รอตรวจสอบ' },
-    h08: { tone: 'green', note: 'รอครบ / รอตรวจสอบ' },
-    h11: { tone: 'green', note: 'รอครบ / รอตรวจสอบ' },
-    h02: { tone: 'wait',  note: 'รออัปโหลด' },
-    // กลุ่ม 8 (ทุกแห่ง อยู่ระหว่างการอัพ)
-    h17: { tone: 'wait',  note: 'อยู่ระหว่างการอัพ' },
-    h15: { tone: 'wait',  note: 'อยู่ระหว่างการอัพ' },
-    h16: { tone: 'wait',  note: 'อยู่ระหว่างการอัพ' },
-    h13: { tone: 'wait',  note: 'อยู่ระหว่างการอัพ' },
-    h01: { tone: 'wait',  note: 'อยู่ระหว่างการอัพ' },
-    // กลุ่ม 9
-    h12: { tone: 'green', note: 'รอครบ / รอตรวจสอบ' },
-    h05: { tone: 'green', note: 'รอครบ / รอตรวจสอบ' },
-    h06: { tone: 'green', note: 'รอครบ / รอตรวจสอบ' },
-    h19: { tone: 'red',   note: 'ยังไม่ดำเนินการ' },
-    h22: { tone: 'red',   note: 'ยังไม่ดำเนินการ' },
+    h18: { tone: 'orange', note: 'ครบแล้ว / รอกดส่ง' },
+    h03: { tone: 'orange', note: 'รอครบ / รอตรวจสอบ' },
+    h08: { tone: 'orange', note: 'รอครบ / รอตรวจสอบ' },
+    h11: { tone: 'orange', note: 'รอครบ / รอตรวจสอบ' },
+    h02: { tone: 'orange', note: 'รออัปโหลด' },
+    // กลุ่ม 8
+    h17: { tone: 'orange', note: 'อยู่ระหว่างการอัพ' },
+    h15: { tone: 'orange', note: 'อยู่ระหว่างการอัพ' },
+    h16: { tone: 'orange', note: 'อยู่ระหว่างการอัพ' },
+    h13: { tone: 'orange', note: 'อยู่ระหว่างการอัพ' },
+    h01: { tone: 'orange', note: 'อยู่ระหว่างการอัพ' },
+    // กลุ่ม 9 (รพ.ขุขันธ์ กดส่งแล้ว; ห้วยทับทัน + ไพรบึง พร้อมยื่น/รอตรวจเอกสาร)
+    h05: { tone: 'green',  note: 'กดส่งเรียบร้อย' },
+    h12: { tone: 'orange', note: 'พร้อมยื่น / รอตรวจเอกสาร' },
+    h06: { tone: 'orange', note: 'พร้อมยื่น / รอตรวจเอกสาร' },
+    h19: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
+    h22: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
     // กลุ่ม 10
-    h14: { tone: 'wait',  note: 'รออัปโหลด' },
-    h07: { tone: 'red',   note: 'กำลังจัดทำ' },
-    h20: { tone: 'green', note: 'รอแก้ไข' },
-    h21: { tone: 'green', note: 'รอแก้ไข' },
-    h10: { tone: 'green', note: 'ปรับเพิ่มเติม' }
+    h14: { tone: 'orange', note: 'รออัปโหลด' },
+    h07: { tone: 'red',    note: 'กำลังจัดทำ' },
+    h20: { tone: 'orange', note: 'รอแก้ไข' },
+    h21: { tone: 'orange', note: 'รอแก้ไข' },
+    h10: { tone: 'orange', note: 'ปรับเพิ่มเติม' }
   };
 
   const REMOVED_IDS = new Set(['u34']);
+  const ICON = { green: '✅', orange: '⏳', yellow: '🔰', red: '⛔' };
 
-  const ICON = { green: '✅', amber: '🔰', wait: '⏳', red: '⛔' };
+  function normalizeTone(t) {
+    if (t === 'green' || t === 'orange' || t === 'yellow' || t === 'red') return t;
+    if (t === 'wait') return 'orange';
+    if (t === 'amber') return 'yellow';
+    return 'red';
+  }
 
   const state = {
     scope: 'all',      // 'all' | 'g1-6' | 'g7-10'
-    kpiFilter: 'all',  // 'all' | 'green' | 'pending' | 'red'
+    kpiFilter: 'all',  // 'all' | 'green' | 'orange' | 'yellow' | 'red'
     query: '',
     overrides: { ...SEED_OVERRIDES },
     loadedFromServer: false,
@@ -166,8 +184,8 @@
   function deriveLiveStatus(u) {
     // 1. Manual override from server or seed takes precedence
     const ov = state.overrides[u.id];
-    if (ov && ['green', 'amber', 'wait', 'red'].includes(ov.tone)) {
-      return { tone: ov.tone, note: String(ov.note ?? '').trim() };
+    if (ov && ov.tone) {
+      return { tone: normalizeTone(ov.tone), note: String(ov.note ?? '').trim() };
     }
 
     // 2. Auto-derive from live server GECC_PUBLIC_UNITS or local DB.assess
@@ -185,22 +203,21 @@
       if (evPhys > physCount) physCount = evPhys;
     }
 
-    if (wf === 'returned') return { tone: 'amber', note: 'ตรวจแล้ว ส่งแก้' };
+    if (wf === 'returned') return { tone: 'yellow', note: 'ตรวจแล้ว / ส่งแก้ไข' };
     if (wf === 'reviewed') {
       return physCount >= 15
-        ? { tone: 'green', note: 'พร้อมส่ง' }
-        : { tone: 'green', note: 'อัพไม่ครบ' };
+        ? { tone: 'orange', note: 'พร้อมส่ง' }
+        : { tone: 'orange', note: 'อัพไม่ครบ' };
     }
     if (wf === 'submitted') {
-      if (physCount >= 15) return { tone: 'green', note: 'ครบรอตรวจ' };
-      if (physCount >= 8) return { tone: 'green', note: 'อัพไม่ครบ' };
-      return { tone: 'wait', note: 'รออัพ' };
+      if (physCount >= 15) return { tone: 'orange', note: 'ครบรอตรวจ' };
+      if (physCount >= 8) return { tone: 'orange', note: 'อัพไม่ครบ' };
+      return { tone: 'orange', note: 'รออัปโหลด' };
     }
-    return { tone: 'red', note: '' };
+    return { tone: 'red', note: 'ยังไม่ดำเนินการ' };
   }
 
   function getResolvedUnits() {
-    // Include any extra units in DB.units / GECC_PUBLIC_UNITS that might not be in catalog
     const knownIds = new Set(UNIT_CATALOG.map(u => u.id));
     const extras = [];
     const sourceUnits = (window.DB?.units?.length ? window.DB.units : (window.GECC_PUBLIC_UNITS || []));
@@ -221,24 +238,11 @@
     });
   }
 
-  function pillClass(u) {
-    const n = (u.note || '').trim();
-    if (u.tone === 'green') {
-      if (n.includes('พร้อม') || n.includes('รอกดส่ง') || n.includes('กดส่งเรียบร้อย')) return 'ready';
-      if (n.includes('รอแก้') || n.includes('ไม่ครบ')) return 'fix';
-      return 'check';
-    }
-    if (u.tone === 'amber') return 'amber';
-    if (u.tone === 'wait') return 'wait';
-    if (n.includes('ยังไม่')) return 'muted';
-    return 'red';
-  }
-
   function pillText(u) {
     const n = (u.note || '').trim();
     if (!n) return '';
-    if (n === 'พร้อมส่ง') return 'พร้อมส่ง ✓';
     if (n === 'กดส่งเรียบร้อย') return 'กดส่งเรียบร้อย ✓';
+    if (n === 'ส่งใบสมัครแล้ว') return 'ส่งใบสมัครแล้ว ✓';
     return n;
   }
 
@@ -279,25 +283,14 @@
 
     const N = scoped.length || 1;
     const gCnt = scoped.filter(u => u.tone === 'green').length;
-    const aCnt = scoped.filter(u => u.tone === 'amber').length;
-    const wCnt = scoped.filter(u => u.tone === 'wait').length;
+    const oCnt = scoped.filter(u => u.tone === 'orange').length;
+    const yCnt = scoped.filter(u => u.tone === 'yellow').length;
     const rCnt = scoped.filter(u => u.tone === 'red').length;
-    const activeCnt = gCnt + aCnt + wCnt;
-    const activePct = Math.round((activeCnt / N) * 100);
-    const readyCnt = scoped.filter(u => u.tone === 'green' && ((u.note || '').includes('พร้อม') || (u.note || '').includes('รอกดส่ง') || (u.note || '').includes('กดส่งเรียบร้อย') || u.note === '')).length;
     const g16Count = allUnits.filter(u => u.team <= 6).length;
     const g710Count = allUnits.filter(u => u.team >= 7).length;
 
-    const scopeLabel = state.scope === 'g1-6'
-      ? 'หน่วยที่ดำเนินการแล้ว (กลุ่ม 1–6)'
-      : state.scope === 'g7-10'
-        ? 'หน่วยที่ดำเนินการแล้ว (กลุ่ม 7–10 รพ.)'
-        : 'หน่วยที่ดำเนินการแล้ว (ทุกกลุ่ม 1–10)';
-
     const filtered = scoped.filter(u => {
-      if (state.kpiFilter === 'green' && u.tone !== 'green') return false;
-      if (state.kpiFilter === 'pending' && u.tone !== 'amber' && u.tone !== 'wait') return false;
-      if (state.kpiFilter === 'red' && u.tone !== 'red') return false;
+      if (state.kpiFilter !== 'all' && u.tone !== state.kpiFilter) return false;
       if (state.query) {
         const q = state.query.toLowerCase();
         const hay = `${u.short} ${u.full} ${u.note} กลุ่ม${u.team}`.toLowerCase();
@@ -317,16 +310,23 @@
       const list = filtered.filter(u => u.team === g.id);
       if ((state.query || state.kpiFilter !== 'all') && list.length === 0) return '';
 
-      const grpGreen = allInGroup.filter(u => u.tone === 'green').length;
-      const grpPct = Math.round((grpGreen / (allInGroup.length || 1)) * 100);
+      const grpSent = allInGroup.filter(u => u.tone === 'green').length;
+      const grpOrange = allInGroup.filter(u => u.tone === 'orange').length;
+      const grpYellow = allInGroup.filter(u => u.tone === 'yellow').length;
+      const grpRed = allInGroup.filter(u => u.tone === 'red').length;
       const editable = canEditUnit(g.id);
+
+      const subParts = [`✅ ส่งแล้ว ${grpSent}/${allInGroup.length}`];
+      if (grpOrange > 0) subParts.push(`⏳ รอส่ง ${grpOrange}`);
+      if (grpYellow > 0) subParts.push(`🔰 ส่งแก้ ${grpYellow}`);
+      if (grpRed > 0) subParts.push(`⛔ ยังไม่ส่ง ${grpRed}`);
 
       return `
         <article class="sb-card">
           <div class="sb-card-head">
             <div style="min-width:0">
               <h3 class="sb-card-title">${safeEsc(g.name)}</h3>
-              <p class="sb-card-sub sb-tnum">✅ ${grpGreen}/${allInGroup.length} หน่วย (${grpPct}%)</p>
+              <p class="sb-card-sub sb-tnum">${subParts.join(' · ')}</p>
             </div>
             <button type="button" class="sb-copy-grp sb-no-print" data-sb-copy-group="${g.id}" title="คัดลอกสรุปกลุ่มที่ ${g.id} ส่ง LINE">📋</button>
           </div>
@@ -335,7 +335,7 @@
               const idx = allInGroup.findIndex(x => x.id === u.id) + 1;
               const pText = pillText(u);
               const badge = pText
-                ? `<span class="sb-pill ${pillClass(u)}">${safeEsc(pText)}</span>`
+                ? `<span class="sb-pill ${u.tone}">${safeEsc(pText)}</span>`
                 : '';
               const titleAttr = editable
                 ? `${u.full} (คลิกเพื่อแก้ไขสถานะ)`
@@ -362,48 +362,53 @@
     const canEditAny = (typeof S !== 'undefined' && S && (S.coord || S.allGroups || S.role === 'mentor'));
 
     return `
-      <div class="sb-kpis" role="group" aria-label="สรุปจำนวนหน่วยบริการตามสถานะ">
-        <button type="button" class="sb-kpi ${state.kpiFilter === 'all' ? 'is-active' : ''}" data-sb-kpi="all">
-          <div class="sb-kpi-top">
-            <span class="sb-kpi-val sb-tnum">${activeCnt}/${scoped.length}</span>
-            <span class="sb-kpi-pct sb-tnum">(${activePct}%)</span>
-          </div>
-          <div class="sb-kpi-lbl">${scopeLabel}</div>
-        </button>
-
-        <button type="button" class="sb-kpi ${state.kpiFilter === 'green' ? 'is-active' : ''}" data-sb-kpi="green">
+      <div class="sb-kpis" role="group" aria-label="สรุปจำนวนหน่วยบริการตามสีสถานะ">
+        <button type="button" class="sb-kpi kpi-green ${state.kpiFilter === 'green' ? 'is-active' : ''}" data-sb-kpi="green" title="คลิกเพื่อกรองเฉพาะหน่วยที่ส่งแล้ว (คลิกซ้ำเพื่อดูทั้งหมด)">
           <div class="sb-kpi-top">
             <span class="sb-kpi-val sb-tnum">${gCnt}/${scoped.length}</span>
+            <span class="sb-kpi-pct sb-tnum">(${Math.round((gCnt / N) * 100)}%)</span>
             <span class="sb-kpi-ico">✅</span>
           </div>
-          <div class="sb-kpi-lbl sb-tnum">พร้อมส่ง/ผ่าน ${readyCnt} · ปรับเพิ่ม/รอแก้/รอตรวจ ${gCnt - readyCnt}</div>
+          <div class="sb-kpi-lbl">ส่งแล้ว / กดส่งเรียบร้อย (เขียว)</div>
         </button>
 
-        <button type="button" class="sb-kpi ${state.kpiFilter === 'pending' ? 'is-active' : ''}" data-sb-kpi="pending">
+        <button type="button" class="sb-kpi kpi-orange ${state.kpiFilter === 'orange' ? 'is-active' : ''}" data-sb-kpi="orange" title="คลิกเพื่อกรองเฉพาะหน่วยพร้อมส่ง/รอส่ง (คลิกซ้ำเพื่อดูทั้งหมด)">
           <div class="sb-kpi-top">
-            <span class="sb-kpi-val sb-tnum">${aCnt + wCnt}</span>
-            <span class="sb-kpi-ico">🔰⏳</span>
+            <span class="sb-kpi-val sb-tnum">${oCnt}/${scoped.length}</span>
+            <span class="sb-kpi-pct orange sb-tnum">(${Math.round((oCnt / N) * 100)}%)</span>
+            <span class="sb-kpi-ico">⏳</span>
           </div>
-          <div class="sb-kpi-lbl sb-tnum">ตรวจแล้วส่งแก้ ${aCnt} · รออัพ ${wCnt}</div>
+          <div class="sb-kpi-lbl">พร้อมส่ง / รอส่ง / ระหว่างดำเนินการ (ส้ม)</div>
         </button>
 
-        <button type="button" class="sb-kpi ${state.kpiFilter === 'red' ? 'is-active' : ''}" data-sb-kpi="red">
+        <button type="button" class="sb-kpi kpi-yellow ${state.kpiFilter === 'yellow' ? 'is-active' : ''}" data-sb-kpi="yellow" title="คลิกเพื่อกรองเฉพาะหน่วยตรวจแล้วส่งแก้ไข (คลิกซ้ำเพื่อดูทั้งหมด)">
+          <div class="sb-kpi-top">
+            <span class="sb-kpi-val sb-tnum">${yCnt}/${scoped.length}</span>
+            <span class="sb-kpi-pct yellow sb-tnum">(${Math.round((yCnt / N) * 100)}%)</span>
+            <span class="sb-kpi-ico">🔰</span>
+          </div>
+          <div class="sb-kpi-lbl">ตรวจแล้ว / ส่งแก้ไข (เหลือง)</div>
+        </button>
+
+        <button type="button" class="sb-kpi kpi-red ${state.kpiFilter === 'red' ? 'is-active' : ''}" data-sb-kpi="red" title="คลิกเพื่อกรองเฉพาะหน่วยยังไม่ดำเนินการ (คลิกซ้ำเพื่อดูทั้งหมด)">
           <div class="sb-kpi-top">
             <span class="sb-kpi-val sb-tnum">${rCnt}/${scoped.length}</span>
+            <span class="sb-kpi-pct red sb-tnum">(${Math.round((rCnt / N) * 100)}%)</span>
             <span class="sb-kpi-ico">⛔</span>
           </div>
-          <div class="sb-kpi-lbl">ยังไม่ส่ง / กำลังจัดทำ</div>
+          <div class="sb-kpi-lbl">ยังไม่ดำเนินการ / กำลังจัดทำ (แดง)</div>
         </button>
       </div>
 
       <div class="sb-bar">
         <div class="sb-bar-row">
           <div class="sb-legend">
-            <span class="sb-legend-title">สัญลักษณ์ด้านหน้า:</span>
-            <span class="sb-legend-item"><span class="sb-sw green"></span>✅ ดำเนินการแล้ว/พร้อมส่ง</span>
-            <span class="sb-legend-item"><span class="sb-sw amber"></span>🔰 ตรวจแล้ว ส่งแก้</span>
-            <span class="sb-legend-item"><span class="sb-sw wait"></span>⏳ รออัพ</span>
-            <span class="sb-legend-item"><span class="sb-sw red"></span>⛔ ยังไม่ส่ง/กำลังจัดทำ</span>
+            <span class="sb-legend-title">เกณฑ์สีสถานะ:</span>
+            <span class="sb-legend-item"><span class="sb-sw green"></span>✅ <strong>เขียว</strong> ส่งแล้ว</span>
+            <span class="sb-legend-item"><span class="sb-sw orange"></span>⏳ <strong>ส้ม</strong> พร้อมส่ง / รอส่ง</span>
+            <span class="sb-legend-item"><span class="sb-sw yellow"></span>🔰 <strong>เหลือง</strong> ตรวจแล้วส่งแก้ไข</span>
+            <span class="sb-legend-item"><span class="sb-sw red"></span>⛔ <strong>แดง</strong> ยังไม่ดำเนินการ</span>
+            ${state.kpiFilter !== 'all' ? '<button type="button" class="sb-scope-btn" data-sb-kpi="all">แสดงทุกสถานะ</button>' : ''}
           </div>
           <div class="sb-controls sb-no-print">
             <button type="button" class="sb-scope-btn ${state.scope === 'all' ? 'is-active' : ''}" data-sb-scope="all">ทุกกลุ่ม (${allUnits.length})</button>
@@ -414,15 +419,14 @@
 
         <div class="sb-bar-row">
           <div class="sb-legend">
-            <span class="sb-legend-title">สถานะด้านหลัง:</span>
-            <span class="sb-pill ready">ครบแล้ว / รอกดส่ง</span>
-            <span class="sb-pill check">ปรับเพิ่มเติม</span>
-            <span class="sb-pill check">รอครบ / รอตรวจสอบ</span>
-            <span class="sb-pill fix">รอแก้ไข / อัพไม่ครบ</span>
-            <span class="sb-pill amber">ตรวจแล้ว / ส่งแก้ไข</span>
-            <span class="sb-pill wait">รออัปโหลด</span>
-            <span class="sb-pill red">กำลังจัดทำ</span>
-            <span class="sb-pill muted">ยังไม่ดำเนินการ</span>
+            <span class="sb-legend-title">ป้ายสถานะ:</span>
+            <span class="sb-pill green">ส่งใบสมัครแล้ว ✓</span>
+            <span class="sb-pill green">กดส่งเรียบร้อย ✓</span>
+            <span class="sb-pill orange">พร้อมส่ง / รอกดส่ง</span>
+            <span class="sb-pill orange">ปรับเพิ่มเติม / รอแก้ไข</span>
+            <span class="sb-pill orange">อยู่ระหว่างดำเนินการ</span>
+            <span class="sb-pill yellow">ตรวจแล้ว / ส่งแก้ไข</span>
+            <span class="sb-pill red">ยังไม่ดำเนินการ</span>
           </div>
           <div class="sb-controls sb-no-print">
             <input type="search" class="sb-search" data-sb-search value="${safeEsc(state.query)}" placeholder="ค้นหาหน่วย / สถานะ..." aria-label="ค้นหาหน่วยบริการหรือสถานะ">
@@ -436,7 +440,7 @@
       </div>
 
       <div class="sb-foot sb-no-print">
-        <span>${canEditAny ? '💡 MENTOR / ผู้ประสานงาน: คลิกที่แถวหน่วยบริการเพื่อแก้ไขสัญลักษณ์และข้อความสถานะต่อท้ายได้ทันที' : '📌 อัปเดตสถานะล่าสุดจากทีม MENTOR และระบบติดตาม GECC จังหวัดศรีสะเกษ'}</span>
+        <span>${canEditAny ? '💡 MENTOR / ผู้ประสานงาน: คลิกที่แถวหน่วยบริการเพื่อแก้ไขสีสถานะและข้อความต่อท้ายได้ทันที' : '📌 อัปเดตสถานะล่าสุดจากทีม MENTOR และระบบติดตาม GECC จังหวัดศรีสะเกษ'}</span>
         <span>กดปุ่ม <strong>📋</strong> ที่หัวการ์ดแต่ละกลุ่มเพื่อคัดลอกสรุปส่ง LINE</span>
       </div>
     `;
@@ -491,9 +495,6 @@
     const u = allUnits.find(x => x.id === uid);
     if (!u || !canEditUnit(u.team)) return;
     const g = GROUPS.find(x => x.id === u.team);
-    state.editingId = uid;
-    state.draftTone = u.tone;
-
     closeModal();
     state.editingId = uid;
     state.draftTone = u.tone;
@@ -513,13 +514,13 @@
           <button type="button" class="sb-modal-x" data-sb-modal-close aria-label="ปิด">✕</button>
         </div>
 
-        <label class="sb-modal-label">1. เลือกเครื่องหมายสถานะด้านหน้า</label>
+        <label class="sb-modal-label">1. เลือกสีและเครื่องหมายสถานะ</label>
         <div class="sb-pick-grid">
           ${[
-            ['green', '✅', 'เขียว'],
-            ['amber', '🔰', 'ส่งแก้'],
-            ['wait', '⏳', 'รออัพ'],
-            ['red', '⛔', 'ยังไม่ส่ง']
+            ['green',  '✅', 'เขียว (ส่งแล้ว)'],
+            ['orange', '⏳', 'ส้ม (พร้อม/รอส่ง)'],
+            ['yellow', '🔰', 'เหลือง (ส่งแก้)'],
+            ['red',    '⛔', 'แดง (ยังไม่ส่ง)']
           ].map(([k, ico, lbl]) => `
             <button type="button" class="sb-pick-btn ${state.draftTone === k ? 'is-selected' : ''}" data-sb-pick="${k}">
               <span>${ico}</span>${lbl}
@@ -528,20 +529,22 @@
         </div>
 
         <label class="sb-modal-label" for="sb-note-input">2. ข้อความสถานะด้านหลัง (เว้นว่างได้)</label>
-        <input id="sb-note-input" class="sb-modal-inp" type="text" maxlength="80" value="${safeEsc(u.note || '')}" placeholder="เช่น ครบพร้อมกดส่ง, ปรับเพิ่ม, รอแก้">
+        <input id="sb-note-input" class="sb-modal-inp" type="text" maxlength="80" value="${safeEsc(u.note || '')}" placeholder="เช่น ส่งใบสมัครแล้ว, กดส่งเรียบร้อย, พร้อมส่ง">
 
         <div class="sb-chips">
           ${[
+            ['ส่งใบสมัครแล้ว', 'green'],
             ['กดส่งเรียบร้อย', 'green'],
-            ['ครบแล้ว / รอกดส่ง', 'green'],
-            ['พร้อมส่ง', 'green'],
-            ['ปรับเพิ่มเติม', 'green'],
-            ['รอแก้ไข', 'green'],
-            ['รอครบ / รอตรวจสอบ', 'green'],
-            ['อัพไม่ครบ', 'green'],
-            ['ตรวจแล้ว / ส่งแก้ไข', 'amber'],
-            ['อยู่ระหว่างการอัพ', 'wait'],
-            ['รออัปโหลด', 'wait'],
+            ['ครบแล้ว / รอกดส่ง', 'orange'],
+            ['พร้อมยื่น / รอตรวจเอกสาร', 'orange'],
+            ['ปรับเพิ่มเติม', 'orange'],
+            ['รอแก้ไข', 'orange'],
+            ['รอครบ / รอตรวจสอบ', 'orange'],
+            ['อัพไม่ครบ', 'orange'],
+            ['อยู่ระหว่างการอัพ', 'orange'],
+            ['อยู่ระหว่างดำเนินการในระบบ', 'orange'],
+            ['รออัปโหลด', 'orange'],
+            ['ตรวจแล้ว / ส่งแก้ไข', 'yellow'],
             ['กำลังจัดทำ', 'red'],
             ['ยังไม่ดำเนินการ', 'red'],
             ['ล้างข้อความ', '']
@@ -606,7 +609,8 @@
     document.addEventListener('click', (e) => {
       const kpiBtn = e.target.closest('[data-sb-kpi]');
       if (kpiBtn) {
-        state.kpiFilter = kpiBtn.dataset.sbKpi;
+        const next = kpiBtn.dataset.sbKpi;
+        state.kpiFilter = (state.kpiFilter === next && next !== 'all') ? 'all' : next;
         rerenderBoard();
         return;
       }
