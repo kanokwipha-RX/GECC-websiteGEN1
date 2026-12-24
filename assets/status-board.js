@@ -93,8 +93,8 @@
 
   // Verified manual status overrides provided by coordinator (also seeded on server)
   const SEED_OVERRIDES = {
-    // กลุ่ม 4 (ตัด สนง.ยุติธรรมออก; สนง.จัดหางาน รอกดส่ง ที่เหลือ อัพไม่ครบ)
-    u17: { tone: 'green', note: 'ครบแล้ว / รอกดส่ง' },
+    // กลุ่ม 4 (ตัด สนง.ยุติธรรมออก; สนง.จัดหางาน กดส่งเรียบร้อย ที่เหลือ อัพไม่ครบ)
+    u17: { tone: 'green', note: 'กดส่งเรียบร้อย' },
     u16: { tone: 'green', note: 'อัพไม่ครบ' },
     u18: { tone: 'green', note: 'อัพไม่ครบ' },
     u19: { tone: 'green', note: 'อัพไม่ครบ' },
@@ -224,7 +224,7 @@
   function pillClass(u) {
     const n = (u.note || '').trim();
     if (u.tone === 'green') {
-      if (n.includes('พร้อม') || n.includes('รอกดส่ง')) return 'ready';
+      if (n.includes('พร้อม') || n.includes('รอกดส่ง') || n.includes('กดส่งเรียบร้อย')) return 'ready';
       if (n.includes('รอแก้') || n.includes('ไม่ครบ')) return 'fix';
       return 'check';
     }
@@ -238,6 +238,7 @@
     const n = (u.note || '').trim();
     if (!n) return '';
     if (n === 'พร้อมส่ง') return 'พร้อมส่ง ✓';
+    if (n === 'กดส่งเรียบร้อย') return 'กดส่งเรียบร้อย ✓';
     return n;
   }
 
@@ -283,7 +284,7 @@
     const rCnt = scoped.filter(u => u.tone === 'red').length;
     const activeCnt = gCnt + aCnt + wCnt;
     const activePct = Math.round((activeCnt / N) * 100);
-    const readyCnt = scoped.filter(u => u.tone === 'green' && ((u.note || '').includes('พร้อม') || (u.note || '').includes('รอกดส่ง') || u.note === '')).length;
+    const readyCnt = scoped.filter(u => u.tone === 'green' && ((u.note || '').includes('พร้อม') || (u.note || '').includes('รอกดส่ง') || (u.note || '').includes('กดส่งเรียบร้อย') || u.note === '')).length;
     const g16Count = allUnits.filter(u => u.team <= 6).length;
     const g710Count = allUnits.filter(u => u.team >= 7).length;
 
@@ -531,6 +532,7 @@
 
         <div class="sb-chips">
           ${[
+            ['กดส่งเรียบร้อย', 'green'],
             ['ครบแล้ว / รอกดส่ง', 'green'],
             ['พร้อมส่ง', 'green'],
             ['ปรับเพิ่มเติม', 'green'],
