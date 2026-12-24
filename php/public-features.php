@@ -199,6 +199,31 @@ function feature_routes(string $route,string $method,?array $actor): void {
     }
     if($route==='public/units'&&$method==='GET'){[$s]=state();reply(['units'=>public_units($s)]);}
     if($route==='public/content'&&$method==='GET'){[$s]=state();reply(public_content($s));}
+    if($route==='public/status-board'&&$method==='GET'){[$s]=state();reply(['statusBoard'=>$s->publicContent->statusBoard??(object)[]]);}
+    if($route==='status-board'&&$method==='PUT'){
+        if(!in_array($actor['role']??'',['coord','mentor'],true))fail(403,'เฉพาะ MENTOR หรือผู้ประสานงานจังหวัด');
+        $v=body(8192);
+        $unitId=trim((string)($v->unitId??''));
+        $tone=trim((string)($v->tone??''));
+        $note=trim((string)($v->note??''));
+        if($unitId===''||!preg_match('/^[a-zA-Z0-9_-]{1,32}$/D',$unitId))fail(400,'รหัสหน่วยบริการไม่ถูกต้อง');
+        if(!in_array($tone,['green','amber','wait','red'],true))fail(400,'สถานะไม่ถูกต้อง');
+        if(mb_strlen($note)>120)fail(400,'ข้อความสถานะยาวเกินไป (สูงสุด 120 ตัวอักษร)');
+        reply(tx(function()use($unitId,$tone,$note,$actor){
+            [$s,$r]=state(true);
+            $unit=find($s->units??[],fn($u)=>($u->id??'')===$unitId);
+            if(!$unit)fail(404,'ไม่พบหน่วยบริการ');
+            $isCoord=($actor['role']??'')==='coord';
+            $actorTeam=isset($actor['team'])?(int)$actor['team']:0;
+            if(!$isCoord&&$actorTeam>0&&(int)($unit->team??0)!==$actorTeam)fail(403,'แก้ไขได้เฉพาะหน่วยบริการในกลุ่มที่รับผิดชอบ');
+            if(!isset($s->publicContent)||!is_object($s->publicContent))$s->publicContent=(object)[];
+            if(!isset($s->publicContent->statusBoard)||!is_object($s->publicContent->statusBoard))$s->publicContent->statusBoard=(object)[];
+            $entry=(object)['tone'=>$tone,'note'=>$note,'updatedAt'=>now(),'updatedBy'=>$actor['name']??$actor['username']??''];
+            $s->publicContent->statusBoard->$unitId=$entry;
+            save_state($s,$r,$actor['id'],'status-board-save');
+            return ['ok'=>true,'unitId'=>$unitId,'entry'=>$entry,'statusBoard'=>$s->publicContent->statusBoard];
+        }));
+    }
     if($route==='library') {
         $c=config();$name='gecc_library';
         $key=$c['library_password_hash']??'';
@@ -219,7 +244,7 @@ function feature_routes(string $route,string $method,?array $actor): void {
         if($method==='GET'){[$s,$r]=state();reply(['content'=>$s->publicContent,'teams'=>$s->teams,'revision'=>$r]);}
         $v=body(2097152);$content=$v->content??null;if(!is_object($content))fail(400,'ข้อมูลเนื้อหาไม่ถูกต้อง');validate_content($content);
         validate_feature_content($content);
-        reply(tx(function()use($v,$content,$actor){[$s,$r]=state(true);if(($v->revision??null)!==$r)fail(409,'ข้อมูลเปลี่ยนแปลง กรุณาโหลดใหม่');if(isset($v->teams)){if(!is_array($v->teams)||count($v->teams)!==count($s->teams))fail(400,'กลุ่ม MENTOR ไม่ครบ');foreach($v->teams as $i=>$team){if(($team->id??null)!==$s->teams[$i]->id||!is_string($team->name??null)||!is_array($team->members??null)||count($team->members)>32)fail(400,'ข้อมูลกลุ่มไม่ถูกต้อง');foreach($team->members as $person){if(!is_string($person->name??null)||!trim($person->name))fail(400,'กรอกชื่อ MENTOR');validate_content((object)['library'=>[],'advisor'=>(object)['photo'=>$person->photo??''],'committee'=>[],'duties'=>[]]);}}$s->teams=copy_value($v->teams);}$s->publicContent=$content;return save_state($s,$r,$actor['id'],'content-save');}));
+        reply(tx(function()use($v,$content,$actor){[$s,$r]=state(true);if(($v->revision??null)!==$r)fail(409,'ข้อมูลเปลี่ยนแปลง กรุณาโหลดใหม่');if(isset($v->teams)){if(!is_array($v->teams)||count($v->teams)!==count($s->teams))fail(400,'กลุ่ม MENTOR ไม่ครบ');foreach($v->teams as $i=>$team){if(($team->id??null)!==$s->teams[$i]->id||!is_string($team->name??null)||!is_array($team->members??null)||count($team->members)>32)fail(400,'ข้อมูลกลุ่มไม่ถูกต้อง');foreach($team->members as $person){if(!is_string($person->name??null)||!trim($person->name))fail(400,'กรอกชื่อ MENTOR');validate_content((object)['library'=>[],'advisor'=>(object)['photo'=>$person->photo??''],'committee'=>[],'duties'=>[]]);}}$s->teams=copy_value($v->teams);}if(!isset($content->statusBoard)&&isset($s->publicContent->statusBoard))$content->statusBoard=$s->publicContent->statusBoard;$s->publicContent=$content;return save_state($s,$r,$actor['id'],'content-save');}));
     }
     if(preg_match('~^public/media/([a-f0-9]{32})$~D',$route,$m)&&$method==='GET'){
         // Only media referenced by a published album may be served anonymously.

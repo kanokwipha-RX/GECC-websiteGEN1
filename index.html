@@ -2139,7 +2139,9 @@ textarea[data-bind^="revt."], textarea[data-bind^="adv."]{ background:#FFF6F4!im
 <link rel="stylesheet" href="assets/premium.css">
 <script src="assets/motion.js" defer></script>
 <link rel="stylesheet" href="assets/public-features.css?v=2570ak">
+<link rel="stylesheet" href="assets/status-board.css?v=2570am">
 <script src="assets/evaluation-dashboard.js?v=2570u"></script>
+<script src="assets/status-board.js?v=2570am"></script>
 </head>
 <body>
 <a class="skip-link" href="#content">ข้ามไปยังเนื้อหาหลัก</a>
@@ -4305,6 +4307,7 @@ function viewExec(){
   $('#content').innerHTML = `
   ${reportBar('Executive_Dashboard_GECC2570','', 'Executive Dashboard · ภาพรวมจังหวัดศรีสะเกษ')}
   ${countdownHTML(false)}
+  ${typeof statusBoardHTML === 'function' ? statusBoardHTML() : ''}
 
 
 
@@ -6611,7 +6614,7 @@ function demoHash(){ if(window.GECC_SERVER) return; const h=(location.hash||'').
 demoHash(); window.addEventListener('hashchange',demoHash);
 </script>
 <script src="assets/backup.js"></script>
-<script src="assets/server-client.js?v=2570ak"></script>
+<script src="assets/server-client.js?v=2570am"></script>
 <script src="assets/public-features.js?v=2570al"></script>
 </body>
 </html>

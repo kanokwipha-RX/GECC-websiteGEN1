@@ -628,6 +628,7 @@ window.GECCClient = (() => {
     $("#content").innerHTML =
       `${reportBar('Executive_Dashboard_GECC2570','', 'Executive Dashboard · ภาพรวมจังหวัดศรีสะเกษ',r?.lastUpdatedAt)}
       ${countdownHTML(false)}
+      ${typeof statusBoardHTML === 'function' ? statusBoardHTML() : ''}
       ${r?.submission && r?.readiness ? `<h2 class="section-t" style="margin-top:0">ความพร้อมของหน่วยบริการตามเกณฑ์การประเมิน GECC ด้านกายภาพ ด้านคุณภาพ และด้านผลลัพธ์</h2><section class="card band" aria-label="รายงานการส่งเกณฑ์และแบบประเมินความพร้อม">${dualBandSummary(N,r.submission,r.readiness,true)}<div class="band-f">${ic('clock')}ข้อมูล ณ ${r.lastUpdatedAt?thDateTime(r.lastUpdatedAt):'ยังไม่มีการบันทึก'} · หน่วยบริการที่สมัคร ${fmt(N)} แห่ง · ${fmt(r?.teams||6)} กลุ่ม MENTOR</div></section>`:''}
       <h2 class="section-t">หน่วยบริการที่มีความพร้อมด้านกายภาพ 15 ข้อ (MUST HAVE)</h2>
       ${publicPhysChart(r?.phys)}
