@@ -91,39 +91,39 @@
     { id: 'h10', team: 10, short: 'โรงพยาบาลอุทุมพรพิสัย', full: 'โรงพยาบาลอุทุมพรพิสัย' }
   ];
 
-  // เกณฑ์ 5 สีมาตรฐาน (v9):
-  // green  (เขียวเข้ม ✅)     = กดส่งแล้ว
-  // lime   (เขียวอ่อนจางๆ 🟢) = พร้อมส่ง
-  // orange (ส้ม ⏳)           = อยู่ระหว่างอัปโหลดขึ้นระบบ / กำลังจัดทำ
+  // เกณฑ์ 5 สีมาตรฐาน:
+  // green  (เขียวเข้ม ✅)     = กดส่งแล้ว / ส่งเอง
+  // lime   (เขียวอ่อนจางๆ 🟢) = จังหวัดตรวจแล้วรอกดส่งใบสมัคร
+  // orange (ส้ม ⏳)           = อยู่ระหว่างดำเนินการ
   // yellow (เหลือง 🔰)        = ตรวจแล้วรอแก้ไข
   // red    (แดง ⛔)           = ยังไม่ดำเนินการ
   const SEED_OVERRIDES = {
     // กลุ่ม 1 (6)
-    u01: { tone: 'lime',   note: 'พร้อมส่ง' },
-    u02: { tone: 'lime',   note: 'พร้อมส่ง' },
-    u03: { tone: 'lime',   note: 'พร้อมส่ง' },
+    u01: { tone: 'lime',   note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' },
+    u02: { tone: 'lime',   note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' },
+    u03: { tone: 'lime',   note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' },
     u04: { tone: 'green',  note: 'กดส่งแล้ว' },
-    u05: { tone: 'lime',   note: 'พร้อมส่ง' },
-    u29: { tone: 'lime',   note: 'พร้อมส่ง' },
+    u05: { tone: 'lime',   note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' },
+    u29: { tone: 'lime',   note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' },
     // กลุ่ม 2 (6)
     u06: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     u07: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
-    u08: { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' },
-    u09: { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' },
-    u30: { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' },
+    u08: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
+    u09: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
+    u30: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
     u31: { tone: 'green',  note: 'กดส่งแล้ว' },
     // กลุ่ม 3 (5)
-    u11: { tone: 'lime',   note: 'พร้อมส่ง' },
-    u12: { tone: 'lime',   note: 'พร้อมส่ง' },
-    u13: { tone: 'lime',   note: 'พร้อมส่ง' },
-    u14: { tone: 'lime',   note: 'พร้อมส่ง' },
-    u24: { tone: 'lime',   note: 'พร้อมส่ง' },
+    u11: { tone: 'lime',   note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' },
+    u12: { tone: 'lime',   note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' },
+    u13: { tone: 'lime',   note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' },
+    u14: { tone: 'lime',   note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' },
+    u24: { tone: 'lime',   note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' },
     // กลุ่ม 4 (5)
     u17: { tone: 'green',  note: 'กดส่งแล้ว' },
-    u16: { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' },
-    u18: { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' },
-    u19: { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' },
-    u32: { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' },
+    u16: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
+    u18: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
+    u19: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
+    u32: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
     // กลุ่ม 5 (6)
     u20: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     u22: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
@@ -140,11 +140,11 @@
     u25: { tone: 'green',  note: 'กดส่งแล้ว' },
     u26: { tone: 'green',  note: 'กดส่งแล้ว' },
     // กลุ่ม 7 (5)
-    h18: { tone: 'lime',   note: 'พร้อมส่ง' },
-    h11: { tone: 'lime',   note: 'พร้อมส่ง' },
+    h18: { tone: 'lime',   note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' },
+    h11: { tone: 'lime',   note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' },
     h03: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     h08: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
-    h02: { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' },
+    h02: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
     // กลุ่ม 8 (5)
     h17: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     h15: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
@@ -153,8 +153,8 @@
     h01: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     // กลุ่ม 9 (5)
     h05: { tone: 'green',  note: 'กดส่งแล้ว' },
-    h12: { tone: 'lime',   note: 'พร้อมส่ง' },
-    h06: { tone: 'lime',   note: 'พร้อมส่ง' },
+    h12: { tone: 'lime',   note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' },
+    h06: { tone: 'lime',   note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' },
     h19: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
     h22: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
     // กลุ่ม 10 (5)
@@ -221,13 +221,13 @@
     if (wf === 'returned') return { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' };
     if (wf === 'reviewed') {
       return physCount >= 15
-        ? { tone: 'lime', note: 'พร้อมส่ง' }
-        : { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' };
+        ? { tone: 'lime', note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' }
+        : { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' };
     }
     if (wf === 'submitted') {
       return physCount >= 15
-        ? { tone: 'lime', note: 'พร้อมส่ง' }
-        : { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' };
+        ? { tone: 'lime', note: 'จังหวัดตรวจแล้วรอกดส่งใบสมัคร' }
+        : { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' };
     }
     return { tone: 'red', note: 'ยังไม่ดำเนินการ' };
   }
@@ -333,8 +333,8 @@
       const editable = canEditUnit(g.id);
 
       const subParts = [`✅ ส่งแล้ว ${grpSent}/${allInGroup.length}`];
-      if (grpLime > 0) subParts.push(`🟢 พร้อมส่ง ${grpLime}`);
-      if (grpOrange > 0) subParts.push(`⏳ ส้ม ${grpOrange}`);
+      if (grpLime > 0) subParts.push(`🟢 รอกดส่ง ${grpLime}`);
+      if (grpOrange > 0) subParts.push(`⏳ ดำเนินการ ${grpOrange}`);
       if (grpYellow > 0) subParts.push(`🔰 รอแก้ไข ${grpYellow}`);
       if (grpRed > 0) subParts.push(`⛔ แดง ${grpRed}`);
 
@@ -389,22 +389,22 @@
           <div class="sb-kpi-lbl">กดส่งแล้ว (เขียวเข้ม)</div>
         </button>
 
-        <button type="button" class="sb-kpi kpi-lime ${state.kpiFilter === 'lime' ? 'is-active' : ''}" data-sb-kpi="lime" title="คลิกเพื่อกรองเฉพาะหน่วยพร้อมส่ง (คลิกซ้ำเพื่อดูทั้งหมด)">
+        <button type="button" class="sb-kpi kpi-lime ${state.kpiFilter === 'lime' ? 'is-active' : ''}" data-sb-kpi="lime" title="คลิกเพื่อกรองเฉพาะหน่วยที่จังหวัดตรวจแล้วรอกดส่งใบสมัคร (คลิกซ้ำเพื่อดูทั้งหมด)">
           <div class="sb-kpi-top">
             <span class="sb-kpi-val sb-tnum">${lCnt}/${scoped.length}</span>
             <span class="sb-kpi-pct lime sb-tnum">(${Math.round((lCnt / N) * 100)}%)</span>
             <span class="sb-kpi-ico">🟢</span>
           </div>
-          <div class="sb-kpi-lbl">พร้อมส่ง (เขียวอ่อนจางๆ)</div>
+          <div class="sb-kpi-lbl">จังหวัดตรวจแล้วรอกดส่งใบสมัคร</div>
         </button>
 
-        <button type="button" class="sb-kpi kpi-orange ${state.kpiFilter === 'orange' ? 'is-active' : ''}" data-sb-kpi="orange" title="คลิกเพื่อกรองเฉพาะหน่วยอยู่ระหว่างอัปโหลด/กำลังจัดทำ (คลิกซ้ำเพื่อดูทั้งหมด)">
+        <button type="button" class="sb-kpi kpi-orange ${state.kpiFilter === 'orange' ? 'is-active' : ''}" data-sb-kpi="orange" title="คลิกเพื่อกรองเฉพาะหน่วยที่อยู่ระหว่างดำเนินการ (คลิกซ้ำเพื่อดูทั้งหมด)">
           <div class="sb-kpi-top">
             <span class="sb-kpi-val sb-tnum">${oCnt}/${scoped.length}</span>
             <span class="sb-kpi-pct orange sb-tnum">(${Math.round((oCnt / N) * 100)}%)</span>
             <span class="sb-kpi-ico">⏳</span>
           </div>
-          <div class="sb-kpi-lbl">อยู่ระหว่างอัปโหลด / กำลังจัดทำ (ส้ม)</div>
+          <div class="sb-kpi-lbl">อยู่ระหว่างดำเนินการ (ส้ม)</div>
         </button>
 
         <button type="button" class="sb-kpi kpi-yellow ${state.kpiFilter === 'yellow' ? 'is-active' : ''}" data-sb-kpi="yellow" title="คลิกเพื่อกรองเฉพาะหน่วยตรวจแล้วรอแก้ไข (คลิกซ้ำเพื่อดูทั้งหมด)">
@@ -431,8 +431,8 @@
           <div class="sb-legend">
             <span class="sb-legend-title">เกณฑ์สีสถานะ:</span>
             <span class="sb-legend-item"><span class="sb-sw green"></span>✅ <strong>เขียวเข้ม</strong> กดส่งแล้ว</span>
-            <span class="sb-legend-item"><span class="sb-sw lime"></span>🟢 <strong>เขียวอ่อน</strong> พร้อมส่ง</span>
-            <span class="sb-legend-item"><span class="sb-sw orange"></span>⏳ <strong>ส้ม</strong> อยู่ระหว่างอัปโหลด / กำลังจัดทำ</span>
+            <span class="sb-legend-item"><span class="sb-sw lime"></span>🟢 <strong>เขียวอ่อน</strong> จังหวัดตรวจแล้วรอกดส่งใบสมัคร</span>
+            <span class="sb-legend-item"><span class="sb-sw orange"></span>⏳ <strong>ส้ม</strong> อยู่ระหว่างดำเนินการ</span>
             <span class="sb-legend-item"><span class="sb-sw yellow"></span>🔰 <strong>เหลือง</strong> ตรวจแล้วรอแก้ไข</span>
             <span class="sb-legend-item"><span class="sb-sw red"></span>⛔ <strong>แดง</strong> ยังไม่ดำเนินการ</span>
             ${state.kpiFilter !== 'all' ? '<button type="button" class="sb-scope-btn" data-sb-kpi="all">แสดงทุกสถานะ</button>' : ''}
@@ -448,9 +448,9 @@
           <div class="sb-legend">
             <span class="sb-legend-title">ป้ายสถานะ:</span>
             <span class="sb-pill green">กดส่งแล้ว ✓</span>
-            <span class="sb-pill lime">พร้อมส่ง</span>
-            <span class="sb-pill orange">อยู่ระหว่างอัปโหลดขึ้นระบบ</span>
-            <span class="sb-pill orange">กำลังจัดทำ</span>
+            <span class="sb-pill green">ส่งเอง</span>
+            <span class="sb-pill lime">จังหวัดตรวจแล้วรอกดส่งใบสมัคร</span>
+            <span class="sb-pill orange">อยู่ระหว่างดำเนินการ</span>
             <span class="sb-pill yellow">ตรวจแล้วรอแก้ไข</span>
             <span class="sb-pill red">ยังไม่ดำเนินการ</span>
           </div>
@@ -556,15 +556,14 @@
         </div>
 
         <label class="sb-modal-label" for="sb-note-input">2. ข้อความสถานะด้านหลัง (เว้นว่างได้)</label>
-        <input id="sb-note-input" class="sb-modal-inp" type="text" maxlength="80" value="${safeEsc(u.note || '')}" placeholder="เช่น กดส่งแล้ว, พร้อมส่ง, อยู่ระหว่างอัปโหลดขึ้นระบบ">
+        <input id="sb-note-input" class="sb-modal-inp" type="text" maxlength="80" value="${safeEsc(u.note || '')}" placeholder="เช่น กดส่งแล้ว, จังหวัดตรวจแล้วรอกดส่งใบสมัคร, อยู่ระหว่างดำเนินการ">
 
         <div class="sb-chips">
           ${[
             ['กดส่งแล้ว', 'green'],
             ['ส่งเอง', 'green'],
-            ['พร้อมส่ง', 'lime'],
-            ['อยู่ระหว่างอัปโหลดขึ้นระบบ', 'orange'],
-            ['กำลังจัดทำ', 'orange'],
+            ['จังหวัดตรวจแล้วรอกดส่งใบสมัคร', 'lime'],
+            ['อยู่ระหว่างดำเนินการ', 'orange'],
             ['ตรวจแล้วรอแก้ไข', 'yellow'],
             ['ยังไม่ดำเนินการ', 'red'],
             ['ล้างข้อความ', '']

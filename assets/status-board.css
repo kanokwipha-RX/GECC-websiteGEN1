@@ -259,9 +259,10 @@
   border-radius: 8px;
   padding: 7px 10px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 5px 8px;
   text-align: left;
   font-family: inherit;
   transition: filter 110ms ease, box-shadow 110ms ease;
@@ -314,11 +315,12 @@
   align-items: center;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   line-height: 1.35;
   white-space: nowrap;
   flex-shrink: 0;
+  margin-left: auto;
   color: #ffffff;
 }
 .sb-pill.green  { background: #15803d; color: #ffffff; }
