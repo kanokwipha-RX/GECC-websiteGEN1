@@ -316,6 +316,7 @@
 .sb-pill.amber { background: #c2410c; }
 .sb-pill.wait  { background: #1d4ed8; }
 .sb-pill.red   { background: #b91c1c; }
+.sb-pill.muted { background: #64748b; }
 
 .sb-foot {
   margin-top: 8px;

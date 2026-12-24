@@ -38,13 +38,12 @@
     { id: 'u14', team: 3, short: 'สนง.โยธาธิการและผังเมือง', full: 'สำนักงานโยธาธิการและผังเมืองจังหวัดศรีสะเกษ' },
     { id: 'u24', team: 3, short: 'สนง.คลังจังหวัด', full: 'สำนักงานคลังจังหวัดศรีสะเกษ' },
 
-    // กลุ่ม 4 (6)
+    // กลุ่ม 4 (5 — ตัด สนง.ยุติธรรมจังหวัดออก)
     { id: 'u16', team: 4, short: 'สนง.คุมประพฤติจังหวัด', full: 'สำนักงานคุมประพฤติจังหวัดศรีสะเกษ' },
     { id: 'u17', team: 4, short: 'สนง.จัดหางานจังหวัด', full: 'สำนักงานจัดหางานจังหวัดศรีสะเกษ' },
     { id: 'u18', team: 4, short: 'สนง.สวัสดิการฯ แรงงาน', full: 'สำนักงานสวัสดิการและคุ้มครองแรงงานจังหวัดศรีสะเกษ' },
     { id: 'u19', team: 4, short: 'สนง.พัฒนาสังคมฯ จังหวัด', full: 'สำนักงานพัฒนาสังคมและความมั่นคงของมนุษย์จังหวัดศรีสะเกษ' },
     { id: 'u32', team: 4, short: 'สนง.แรงงานจังหวัด', full: 'สำนักงานแรงงานจังหวัดศรีสะเกษ' },
-    { id: 'u34', team: 4, short: 'สนง.ยุติธรรมจังหวัด', full: 'สำนักงานยุติธรรมจังหวัดศรีสะเกษ' },
 
     // กลุ่ม 5 (6)
     { id: 'u20', team: 5, short: 'โรงพยาบาลราษีไศล', full: 'โรงพยาบาลราษีไศล' },
@@ -94,32 +93,40 @@
 
   // Verified manual status overrides provided by coordinator (also seeded on server)
   const SEED_OVERRIDES = {
+    // กลุ่ม 4 (ตัด สนง.ยุติธรรมออก; สนง.จัดหางาน รอกดส่ง ที่เหลือ อัพไม่ครบ)
+    u17: { tone: 'green', note: 'ครบแล้ว / รอกดส่ง' },
+    u16: { tone: 'green', note: 'อัพไม่ครบ' },
+    u18: { tone: 'green', note: 'อัพไม่ครบ' },
+    u19: { tone: 'green', note: 'อัพไม่ครบ' },
+    u32: { tone: 'green', note: 'อัพไม่ครบ' },
     // กลุ่ม 5
-    u20: { tone: 'green', note: 'ปรับเพิ่ม' },
-    u22: { tone: 'green', note: 'รอแก้' },
-    u21: { tone: 'green', note: 'รอแก้' },
-    u35: { tone: 'red', note: '' },
-    u15: { tone: 'amber', note: 'ตรวจแล้ว ส่งแก้' },
-    u36: { tone: 'red', note: 'กำลังจัดทำ ส่งเอง' },
+    u20: { tone: 'green', note: 'ปรับเพิ่มเติม' },
+    u22: { tone: 'green', note: 'รอแก้ไข' },
+    u21: { tone: 'green', note: 'รอแก้ไข' },
+    u35: { tone: 'red',   note: 'ยังไม่ดำเนินการ' },
+    u15: { tone: 'amber', note: 'ตรวจแล้ว / ส่งแก้ไข' },
+    u36: { tone: 'red',   note: 'กำลังจัดทำ' },
     // กลุ่ม 7
-    h18: { tone: 'green', note: 'ครบพร้อมกดส่ง' },
-    h03: { tone: 'green', note: 'อัพไม่ครบ' },
-    h08: { tone: 'green', note: 'อัพไม่ครบ' },
-    h11: { tone: 'green', note: 'ครบรอตรวจ' },
-    h02: { tone: 'wait', note: 'รออัพ' },
+    h18: { tone: 'green', note: 'ครบแล้ว / รอกดส่ง' },
+    h03: { tone: 'green', note: 'รอครบ / รอตรวจสอบ' },
+    h08: { tone: 'green', note: 'รอครบ / รอตรวจสอบ' },
+    h11: { tone: 'green', note: 'รอครบ / รอตรวจสอบ' },
+    h02: { tone: 'wait',  note: 'รออัปโหลด' },
     // กลุ่ม 9
-    h12: { tone: 'green', note: '(รอครบ) ตรวจสอบ' },
-    h05: { tone: 'green', note: '(รอครบ) ตรวจสอบ' },
-    h06: { tone: 'green', note: '(รอครบ) ตรวจสอบ' },
-    h19: { tone: 'red', note: '' },
-    h22: { tone: 'red', note: '' },
+    h12: { tone: 'green', note: 'รอครบ / รอตรวจสอบ' },
+    h05: { tone: 'green', note: 'รอครบ / รอตรวจสอบ' },
+    h06: { tone: 'green', note: 'รอครบ / รอตรวจสอบ' },
+    h19: { tone: 'red',   note: 'ยังไม่ดำเนินการ' },
+    h22: { tone: 'red',   note: 'ยังไม่ดำเนินการ' },
     // กลุ่ม 10
-    h14: { tone: 'green', note: '' },
-    h07: { tone: 'red', note: '' },
-    h20: { tone: 'green', note: '' },
-    h21: { tone: 'green', note: '' },
-    h10: { tone: 'green', note: '' }
+    h14: { tone: 'wait',  note: 'รออัปโหลด' },
+    h07: { tone: 'red',   note: 'กำลังจัดทำ' },
+    h20: { tone: 'green', note: 'รอแก้ไข' },
+    h21: { tone: 'green', note: 'รอแก้ไข' },
+    h10: { tone: 'green', note: 'ปรับเพิ่มเติม' }
   };
+
+  const REMOVED_IDS = new Set(['u34']);
 
   const ICON = { green: '✅', amber: '🔰', wait: '⏳', red: '⛔' };
 
@@ -192,7 +199,7 @@
     const extras = [];
     const sourceUnits = (window.DB?.units?.length ? window.DB.units : (window.GECC_PUBLIC_UNITS || []));
     sourceUnits.forEach(u => {
-      if (u && u.id && !knownIds.has(u.id)) {
+      if (u && u.id && !knownIds.has(u.id) && !REMOVED_IDS.has(u.id)) {
         knownIds.add(u.id);
         extras.push({
           id: u.id,
@@ -211,12 +218,13 @@
   function pillClass(u) {
     const n = (u.note || '').trim();
     if (u.tone === 'green') {
-      if (n.includes('พร้อม')) return 'ready';
+      if (n.includes('พร้อม') || n.includes('รอกดส่ง')) return 'ready';
       if (n.includes('รอแก้') || n.includes('ไม่ครบ')) return 'fix';
       return 'check';
     }
     if (u.tone === 'amber') return 'amber';
     if (u.tone === 'wait') return 'wait';
+    if (n.includes('ยังไม่')) return 'muted';
     return 'red';
   }
 
@@ -269,7 +277,9 @@
     const rCnt = scoped.filter(u => u.tone === 'red').length;
     const activeCnt = gCnt + aCnt + wCnt;
     const activePct = Math.round((activeCnt / N) * 100);
-    const readyCnt = scoped.filter(u => u.tone === 'green' && ((u.note || '').includes('พร้อม') || u.note === '')).length;
+    const readyCnt = scoped.filter(u => u.tone === 'green' && ((u.note || '').includes('พร้อม') || (u.note || '').includes('รอกดส่ง') || u.note === '')).length;
+    const g16Count = allUnits.filter(u => u.team <= 6).length;
+    const g710Count = allUnits.filter(u => u.team >= 7).length;
 
     const scopeLabel = state.scope === 'g1-6'
       ? 'หน่วยที่ดำเนินการแล้ว (กลุ่ม 1–6)'
@@ -390,23 +400,22 @@
           </div>
           <div class="sb-controls sb-no-print">
             <button type="button" class="sb-scope-btn ${state.scope === 'all' ? 'is-active' : ''}" data-sb-scope="all">ทุกกลุ่ม (${allUnits.length})</button>
-            <button type="button" class="sb-scope-btn ${state.scope === 'g1-6' ? 'is-active' : ''}" data-sb-scope="g1-6">กลุ่ม 1–6 (36 · จอ 3×2)</button>
-            <button type="button" class="sb-scope-btn ${state.scope === 'g7-10' ? 'is-active' : ''}" data-sb-scope="g7-10">กลุ่ม 7–10 รพ. (20)</button>
+            <button type="button" class="sb-scope-btn ${state.scope === 'g1-6' ? 'is-active' : ''}" data-sb-scope="g1-6">กลุ่ม 1–6 (${g16Count} · จอ 3×2)</button>
+            <button type="button" class="sb-scope-btn ${state.scope === 'g7-10' ? 'is-active' : ''}" data-sb-scope="g7-10">กลุ่ม 7–10 รพ. (${g710Count})</button>
           </div>
         </div>
 
         <div class="sb-bar-row">
           <div class="sb-legend">
             <span class="sb-legend-title">สถานะด้านหลัง:</span>
-            <span class="sb-pill ready">ครบพร้อมกดส่ง</span>
-            <span class="sb-pill ready">พร้อมส่ง ✓</span>
-            <span class="sb-pill check">ครบรอตรวจ</span>
-            <span class="sb-pill check">ปรับเพิ่ม</span>
-            <span class="sb-pill check">(รอครบ) ตรวจสอบ</span>
-            <span class="sb-pill fix">รอแก้ / อัพไม่ครบ</span>
-            <span class="sb-pill amber">ตรวจแล้ว ส่งแก้</span>
-            <span class="sb-pill wait">รออัพ</span>
-            <span class="sb-pill red">กำลังจัดทำ ส่งเอง</span>
+            <span class="sb-pill ready">ครบแล้ว / รอกดส่ง</span>
+            <span class="sb-pill check">ปรับเพิ่มเติม</span>
+            <span class="sb-pill check">รอครบ / รอตรวจสอบ</span>
+            <span class="sb-pill fix">รอแก้ไข / อัพไม่ครบ</span>
+            <span class="sb-pill amber">ตรวจแล้ว / ส่งแก้ไข</span>
+            <span class="sb-pill wait">รออัปโหลด</span>
+            <span class="sb-pill red">กำลังจัดทำ</span>
+            <span class="sb-pill muted">ยังไม่ดำเนินการ</span>
           </div>
           <div class="sb-controls sb-no-print">
             <input type="search" class="sb-search" data-sb-search value="${safeEsc(state.query)}" placeholder="ค้นหาหน่วย / สถานะ..." aria-label="ค้นหาหน่วยบริการหรือสถานะ">
@@ -516,16 +525,16 @@
 
         <div class="sb-chips">
           ${[
-            ['ครบพร้อมกดส่ง', 'green'],
+            ['ครบแล้ว / รอกดส่ง', 'green'],
             ['พร้อมส่ง', 'green'],
-            ['ครบรอตรวจ', 'green'],
-            ['ปรับเพิ่ม', 'green'],
-            ['รอแก้', 'green'],
+            ['ปรับเพิ่มเติม', 'green'],
+            ['รอแก้ไข', 'green'],
+            ['รอครบ / รอตรวจสอบ', 'green'],
             ['อัพไม่ครบ', 'green'],
-            ['(รอครบ) ตรวจสอบ', 'green'],
-            ['ตรวจแล้ว ส่งแก้', 'amber'],
-            ['รออัพ', 'wait'],
-            ['กำลังจัดทำ ส่งเอง', 'red'],
+            ['ตรวจแล้ว / ส่งแก้ไข', 'amber'],
+            ['รออัปโหลด', 'wait'],
+            ['กำลังจัดทำ', 'red'],
+            ['ยังไม่ดำเนินการ', 'red'],
             ['ล้างข้อความ', '']
           ].map(([txt, t]) => `
             <button type="button" class="sb-chip" data-sb-chip="${safeEsc(txt === 'ล้างข้อความ' ? '' : txt)}" data-sb-chip-tone="${t}">${safeEsc(txt)}</button>
