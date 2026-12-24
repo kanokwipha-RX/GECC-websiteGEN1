@@ -142,7 +142,7 @@
     u26: { tone: 'green',  note: 'กดส่งแล้ว' },
     // กลุ่ม 7 (5)
     h18: { tone: 'lime',   note: 'รอส่งใบสมัคร' },
-    h11: { tone: 'lime',   note: 'รอส่งใบสมัคร' },
+    h11: { tone: 'green',  note: 'กดส่งแล้ว' },
     h03: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     h08: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     h02: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
