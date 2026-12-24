@@ -102,7 +102,7 @@
     u01: { tone: 'lime',   note: 'พร้อมส่ง' },
     u02: { tone: 'lime',   note: 'พร้อมส่ง' },
     u03: { tone: 'lime',   note: 'พร้อมส่ง' },
-    u04: { tone: 'lime',   note: 'พร้อมส่ง' },
+    u04: { tone: 'green',  note: 'กดส่งแล้ว' },
     u05: { tone: 'lime',   note: 'พร้อมส่ง' },
     u29: { tone: 'lime',   note: 'พร้อมส่ง' },
     // กลุ่ม 2 (6)
@@ -111,7 +111,7 @@
     u08: { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' },
     u09: { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' },
     u30: { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' },
-    u31: { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' },
+    u31: { tone: 'green',  note: 'กดส่งแล้ว' },
     // กลุ่ม 3 (5)
     u11: { tone: 'lime',   note: 'พร้อมส่ง' },
     u12: { tone: 'lime',   note: 'พร้อมส่ง' },
@@ -137,8 +137,8 @@
     u33: { tone: 'green',  note: 'กดส่งแล้ว' },
     u23: { tone: 'green',  note: 'กดส่งแล้ว' },
     u27: { tone: 'green',  note: 'กดส่งแล้ว' },
-    u25: { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' },
-    u26: { tone: 'orange', note: 'อยู่ระหว่างอัปโหลดขึ้นระบบ' },
+    u25: { tone: 'green',  note: 'กดส่งแล้ว' },
+    u26: { tone: 'green',  note: 'กดส่งแล้ว' },
     // กลุ่ม 7 (5)
     h18: { tone: 'lime',   note: 'พร้อมส่ง' },
     h11: { tone: 'lime',   note: 'พร้อมส่ง' },
