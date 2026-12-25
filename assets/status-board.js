@@ -125,7 +125,7 @@
     u19: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
     u32: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
     // กลุ่ม 5 (6)
-    u20: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
+    u20: { tone: 'green',  note: 'กดส่งแล้ว' },
     u22: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     u21: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     u15: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
