@@ -106,7 +106,7 @@
     u05: { tone: 'green',  note: 'กดส่งแล้ว' },
     u29: { tone: 'lime',   note: 'รอส่งใบสมัคร' },
     // กลุ่ม 2 (6)
-    u06: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
+    u06: { tone: 'green',  note: 'กดส่งแล้ว' },
     u07: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
     u08: { tone: 'green',  note: 'กดส่งแล้ว' },
     u09: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
@@ -127,8 +127,8 @@
     // กลุ่ม 5 (6)
     u20: { tone: 'green',  note: 'กดส่งแล้ว' },
     u22: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
-    u21: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
-    u15: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
+    u21: { tone: 'green',  note: 'กดส่งแล้ว' },
+    u15: { tone: 'green',  note: 'กดส่งแล้ว' },
     u36: { tone: 'green',  note: 'ส่งเอง' },
     u35: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
     // กลุ่ม 6 (7)
@@ -143,7 +143,7 @@
     h18: { tone: 'green',  note: 'กดส่งแล้ว' },
     h11: { tone: 'green',  note: 'กดส่งแล้ว' },
     h03: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
-    h08: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
+    h08: { tone: 'green',  note: 'กดส่งแล้ว' },
     h02: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     // กลุ่ม 8 (5)
     h17: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
