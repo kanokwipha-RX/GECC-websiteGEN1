@@ -161,7 +161,7 @@
     h14: { tone: 'green',  note: 'ส่งเอง' },
     h07: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     h20: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
-    h21: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
+    h21: { tone: 'green',  note: 'กดส่งแล้ว' },
     h10: { tone: 'green',  note: 'กดส่งแล้ว' }
   };
 
