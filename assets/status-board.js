@@ -100,16 +100,16 @@
   const SEED_OVERRIDES = {
     // กลุ่ม 1 (6)
     u01: { tone: 'green',  note: 'กดส่งแล้ว' },
-    u02: { tone: 'lime',   note: 'รอส่งใบสมัคร' },
+    u02: { tone: 'green',  note: 'กดส่งแล้ว' },
     u03: { tone: 'green',  note: 'กดส่งแล้ว' },
     u04: { tone: 'green',  note: 'กดส่งแล้ว' },
     u05: { tone: 'green',  note: 'กดส่งแล้ว' },
-    u29: { tone: 'lime',   note: 'รอส่งใบสมัคร' },
+    u29: { tone: 'green',  note: 'กดส่งแล้ว' },
     // กลุ่ม 2 (6)
     u06: { tone: 'green',  note: 'กดส่งแล้ว' },
     u07: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
     u08: { tone: 'green',  note: 'กดส่งแล้ว' },
-    u09: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
+    u09: { tone: 'green',  note: 'กดส่งแล้ว' },
     u30: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
     u31: { tone: 'green',  note: 'กดส่งแล้ว' },
     // กลุ่ม 3 (5)
