@@ -117,7 +117,7 @@
     u12: { tone: 'green',  note: 'กดส่งแล้ว' },
     u13: { tone: 'green',  note: 'กดส่งแล้ว' },
     u14: { tone: 'lime',   note: 'รอส่งใบสมัคร' },
-    u24: { tone: 'lime',   note: 'รอส่งใบสมัคร' },
+    u24: { tone: 'green',  note: 'กดส่งแล้ว' },
     // กลุ่ม 4 (5)
     u17: { tone: 'green',  note: 'กดส่งแล้ว' },
     u16: { tone: 'orange', note: 'อยู่ระหว่างดำเนินการ' },
@@ -156,7 +156,7 @@
     h12: { tone: 'green',  note: 'กดส่งแล้ว' },
     h06: { tone: 'green',  note: 'กดส่งแล้ว' },
     h19: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
-    h22: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
+    h22: { tone: 'green',  note: 'ส่งเอง' },
     // กลุ่ม 10 (5)
     h14: { tone: 'green',  note: 'ส่งเอง' },
     h07: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
