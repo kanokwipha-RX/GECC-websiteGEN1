@@ -150,7 +150,7 @@
     h15: { tone: 'green',  note: 'กดส่งแล้ว' },
     h16: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     h13: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
-    h01: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
+    h01: { tone: 'green',  note: 'กดส่งแล้ว' },
     // กลุ่ม 9 (5)
     h05: { tone: 'green',  note: 'กดส่งแล้ว' },
     h12: { tone: 'green',  note: 'กดส่งแล้ว' },
