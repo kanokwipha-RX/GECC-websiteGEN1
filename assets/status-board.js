@@ -91,13 +91,12 @@
     { id: 'h10', team: 10, short: 'โรงพยาบาลอุทุมพรพิสัย', full: 'โรงพยาบาลอุทุมพรพิสัย' }
   ];
 
-  // เกณฑ์ 6 สีมาตรฐาน:
-  // green  (เขียว ✅)        = กดส่งแล้ว
+  // เกณฑ์ 5 สีมาตรฐาน:
+  // green  (เขียว ✅)        = กดส่งแล้ว / ส่งเอง (นับรวมส่งแล้ว)
   // lime   (เหลืองอ่อน 🟡)   = รอส่งใบสมัคร
   // orange (ส้ม ⏳)          = อยู่ระหว่างดำเนินการ
   // yellow (เหลือง 🔰)       = ตรวจแล้วรอแก้ไข
   // red    (แดง ⛔)          = ยังไม่ดำเนินการ
-  // gray   (เทา ⚪)          = ส่งเอง
   const SEED_OVERRIDES = {
     // กลุ่ม 1 (6)
     u01: { tone: 'green',  note: 'กดส่งแล้ว' },
@@ -130,7 +129,7 @@
     u22: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     u21: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     u15: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
-    u36: { tone: 'gray',   note: 'ส่งเอง' },
+    u36: { tone: 'green',  note: 'ส่งเอง' },
     u35: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
     // กลุ่ม 6 (7)
     u10: { tone: 'green',  note: 'กดส่งแล้ว' },
@@ -159,18 +158,19 @@
     h19: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
     h22: { tone: 'red',    note: 'ยังไม่ดำเนินการ' },
     // กลุ่ม 10 (5)
-    h14: { tone: 'gray',   note: 'ส่งเอง' },
+    h14: { tone: 'green',  note: 'ส่งเอง' },
     h07: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     h20: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     h21: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
-    h10: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' }
+    h10: { tone: 'green',  note: 'กดส่งแล้ว' }
   };
 
   const REMOVED_IDS = new Set(['u34']);
-  const ICON = { green: '✅', lime: '🟡', orange: '⏳', yellow: '🔰', red: '⛔', gray: '⚪' };
+  const ICON = { green: '✅', lime: '🟡', orange: '⏳', yellow: '🔰', red: '⛔' };
 
   function normalizeTone(t) {
-    if (t === 'green' || t === 'lime' || t === 'orange' || t === 'yellow' || t === 'red' || t === 'gray') return t;
+    if (t === 'green' || t === 'lime' || t === 'orange' || t === 'yellow' || t === 'red') return t;
+    if (t === 'gray') return 'green';
     if (t === 'wait') return 'orange';
     if (t === 'amber') return 'yellow';
     return 'red';
@@ -302,7 +302,6 @@
     const oCnt = scoped.filter(u => u.tone === 'orange').length;
     const yCnt = scoped.filter(u => u.tone === 'yellow').length;
     const rCnt = scoped.filter(u => u.tone === 'red').length;
-    const grCnt = scoped.filter(u => u.tone === 'gray').length;
     const g16Count = allUnits.filter(u => u.team <= 6).length;
     const g710Count = allUnits.filter(u => u.team >= 7).length;
 
@@ -332,7 +331,6 @@
       const grpOrange = allInGroup.filter(u => u.tone === 'orange').length;
       const grpYellow = allInGroup.filter(u => u.tone === 'yellow').length;
       const grpRed = allInGroup.filter(u => u.tone === 'red').length;
-      const grpGray = allInGroup.filter(u => u.tone === 'gray').length;
       const editable = canEditUnit(g.id);
 
       const subParts = [`✅ ส่งแล้ว ${grpSent}/${allInGroup.length}`];
@@ -340,7 +338,6 @@
       if (grpOrange > 0) subParts.push(`⏳ ดำเนินการ ${grpOrange}`);
       if (grpYellow > 0) subParts.push(`🔰 รอแก้ไข ${grpYellow}`);
       if (grpRed > 0) subParts.push(`⛔ แดง ${grpRed}`);
-      if (grpGray > 0) subParts.push(`⚪ ส่งเอง ${grpGray}`);
 
       return `
         <article class="sb-card">
@@ -384,13 +381,13 @@
 
     return `
       <div class="sb-kpis" role="group" aria-label="สรุปจำนวนหน่วยบริการตามสีสถานะ">
-        <button type="button" class="sb-kpi kpi-green ${state.kpiFilter === 'green' ? 'is-active' : ''}" data-sb-kpi="green" title="คลิกเพื่อกรองเฉพาะหน่วยที่กดส่งแล้ว (คลิกซ้ำเพื่อดูทั้งหมด)">
+        <button type="button" class="sb-kpi kpi-green ${state.kpiFilter === 'green' ? 'is-active' : ''}" data-sb-kpi="green" title="คลิกเพื่อกรองเฉพาะหน่วยที่กดส่งแล้วและส่งเอง (คลิกซ้ำเพื่อดูทั้งหมด)">
           <div class="sb-kpi-top">
             <span class="sb-kpi-val sb-tnum">${gCnt}/${scoped.length}</span>
             <span class="sb-kpi-pct sb-tnum">(${Math.round((gCnt / N) * 100)}%)</span>
             <span class="sb-kpi-ico">✅</span>
           </div>
-          <div class="sb-kpi-lbl">กดส่งแล้ว (เขียว)</div>
+          <div class="sb-kpi-lbl">กดส่งแล้ว / ส่งเอง (เขียว)</div>
         </button>
 
         <button type="button" class="sb-kpi kpi-lime ${state.kpiFilter === 'lime' ? 'is-active' : ''}" data-sb-kpi="lime" title="คลิกเพื่อกรองเฉพาะหน่วยรอส่งใบสมัคร (คลิกซ้ำเพื่อดูทั้งหมด)">
@@ -428,27 +425,17 @@
           </div>
           <div class="sb-kpi-lbl">ยังไม่ดำเนินการ (แดง)</div>
         </button>
-
-        <button type="button" class="sb-kpi kpi-gray ${state.kpiFilter === 'gray' ? 'is-active' : ''}" data-sb-kpi="gray" title="คลิกเพื่อกรองเฉพาะหน่วยส่งเอง (คลิกซ้ำเพื่อดูทั้งหมด)">
-          <div class="sb-kpi-top">
-            <span class="sb-kpi-val sb-tnum">${grCnt}/${scoped.length}</span>
-            <span class="sb-kpi-pct gray sb-tnum">(${Math.round((grCnt / N) * 100)}%)</span>
-            <span class="sb-kpi-ico">⚪</span>
-          </div>
-          <div class="sb-kpi-lbl">ส่งเอง (เทา)</div>
-        </button>
       </div>
 
       <div class="sb-bar">
         <div class="sb-bar-row">
           <div class="sb-legend">
             <span class="sb-legend-title">เกณฑ์สีสถานะ:</span>
-            <span class="sb-legend-item"><span class="sb-sw green"></span>✅ <strong>เขียว</strong> กดส่งแล้ว</span>
+            <span class="sb-legend-item"><span class="sb-sw green"></span>✅ <strong>เขียว</strong> กดส่งแล้ว / ส่งเอง</span>
             <span class="sb-legend-item"><span class="sb-sw lime"></span>🟡 <strong>เหลืองอ่อน</strong> รอส่งใบสมัคร</span>
             <span class="sb-legend-item"><span class="sb-sw orange"></span>⏳ <strong>ส้ม</strong> อยู่ระหว่างดำเนินการ</span>
             <span class="sb-legend-item"><span class="sb-sw yellow"></span>🔰 <strong>เหลือง</strong> ตรวจแล้วรอแก้ไข</span>
             <span class="sb-legend-item"><span class="sb-sw red"></span>⛔ <strong>แดง</strong> ยังไม่ดำเนินการ</span>
-            <span class="sb-legend-item"><span class="sb-sw gray"></span>⚪ <strong>เทา</strong> ส่งเอง</span>
             ${state.kpiFilter !== 'all' ? '<button type="button" class="sb-scope-btn" data-sb-kpi="all">แสดงทุกสถานะ</button>' : ''}
           </div>
           <div class="sb-controls sb-no-print">
@@ -462,11 +449,11 @@
           <div class="sb-legend">
             <span class="sb-legend-title">ป้ายสถานะ:</span>
             <span class="sb-pill green">กดส่งแล้ว ✓</span>
+            <span class="sb-pill green">ส่งเอง</span>
             <span class="sb-pill lime">รอส่งใบสมัคร</span>
             <span class="sb-pill orange">อยู่ระหว่างดำเนินการ</span>
             <span class="sb-pill yellow">ตรวจแล้วรอแก้ไข</span>
             <span class="sb-pill red">ยังไม่ดำเนินการ</span>
-            <span class="sb-pill gray">ส่งเอง</span>
           </div>
           <div class="sb-controls sb-no-print">
             <input type="search" class="sb-search" data-sb-search value="${safeEsc(state.query)}" placeholder="ค้นหาหน่วย / สถานะ..." aria-label="ค้นหาหน่วยบริการหรือสถานะ">
@@ -561,8 +548,7 @@
             ['lime',   '🟡', 'เหลืองอ่อน'],
             ['orange', '⏳', 'ส้ม'],
             ['yellow', '🔰', 'เหลือง'],
-            ['red',    '⛔', 'แดง'],
-            ['gray',   '⚪', 'เทา']
+            ['red',    '⛔', 'แดง']
           ].map(([k, ico, lbl]) => `
             <button type="button" class="sb-pick-btn ${state.draftTone === k ? 'is-selected' : ''}" data-sb-pick="${k}">
               <span>${ico}</span>${lbl}
@@ -571,16 +557,16 @@
         </div>
 
         <label class="sb-modal-label" for="sb-note-input">2. ข้อความสถานะด้านหลัง (เว้นว่างได้)</label>
-        <input id="sb-note-input" class="sb-modal-inp" type="text" maxlength="80" value="${safeEsc(u.note || '')}" placeholder="เช่น กดส่งแล้ว, รอส่งใบสมัคร, อยู่ระหว่างดำเนินการ, ส่งเอง">
+        <input id="sb-note-input" class="sb-modal-inp" type="text" maxlength="80" value="${safeEsc(u.note || '')}" placeholder="เช่น กดส่งแล้ว, ส่งเอง, รอส่งใบสมัคร, อยู่ระหว่างดำเนินการ">
 
         <div class="sb-chips">
           ${[
             ['กดส่งแล้ว', 'green'],
+            ['ส่งเอง', 'green'],
             ['รอส่งใบสมัคร', 'lime'],
             ['อยู่ระหว่างดำเนินการ', 'orange'],
             ['ตรวจแล้วรอแก้ไข', 'yellow'],
             ['ยังไม่ดำเนินการ', 'red'],
-            ['ส่งเอง', 'gray'],
             ['ล้างข้อความ', '']
           ].map(([txt, t]) => `
             <button type="button" class="sb-chip" data-sb-chip="${safeEsc(txt === 'ล้างข้อความ' ? '' : txt)}" data-sb-chip-tone="${t}">${safeEsc(txt)}</button>
