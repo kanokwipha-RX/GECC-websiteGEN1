@@ -142,7 +142,7 @@
     // กลุ่ม 7 (5)
     h18: { tone: 'green',  note: 'กดส่งแล้ว' },
     h11: { tone: 'green',  note: 'กดส่งแล้ว' },
-    h03: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
+    h03: { tone: 'green',  note: 'กดส่งแล้ว' },
     h08: { tone: 'green',  note: 'กดส่งแล้ว' },
     h02: { tone: 'yellow', note: 'ตรวจแล้วรอแก้ไข' },
     // กลุ่ม 8 (5)
