@@ -2141,7 +2141,7 @@ textarea[data-bind^="revt."], textarea[data-bind^="adv."]{ background:#FFF6F4!im
 <link rel="stylesheet" href="assets/public-features.css?v=2570ak">
 <link rel="stylesheet" href="assets/status-board.css?v=2570bb">
 <script src="assets/evaluation-dashboard.js?v=2570u"></script>
-<script src="assets/status-board.js?v=2570bg"></script>
+<script src="assets/status-board.js?v=2570bh"></script>
 </head>
 <body>
 <a class="skip-link" href="#content">ข้ามไปยังเนื้อหาหลัก</a>
@@ -4782,7 +4782,7 @@ function denyUnit(){ toast('หน่วยบริการนี้อยู�
 /* ================= นับถอยหลังวันปิดรับสมัคร GECC 2570 ================= */
 function cal(){ DB.cal=DB.cal||{}; const c=DB.cal; c.start=c.start||'2026-10-01'; c.prov=c.prov||'2026-12-04'; c.open=c.open||'2026-11-16'; c.close=c.close||'2026-12-25'; return c; }
 function cdParts(){
-  const c=cal(); const now=new Date(); const open=new Date(c.open+'T08:30:00+07:00'), close=new Date(c.close+'T23:59:59+07:00'), prov=new Date(c.prov+'T16:30:00+07:00');
+  const c=cal(); const now=new Date(); const open=new Date(c.open+'T08:30:00+07:00'), close=new Date(c.close+'T16:30:00+07:00'), prov=new Date(c.prov+'T16:30:00+07:00');
   const phase= now<open?'before': now<=close?'open':'closed';
   const ms=Math.max(0, close-now); const d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4);
   const dd=x=>Math.max(0,Math.ceil((x-now)/864e5));
@@ -4796,10 +4796,10 @@ function countdownHTML(mini){
   const chips=[ p.phase==='before'?`<span class="cdc">${ic('calendar')}อีก <b>${p.toOpen}</b> วัน เปิดรับสมัคร</span>`:'' ].join('');
   return `<section class="cdn ${mini?'cdn-compact':''} ${p.phase}" aria-label="นับถอยหลังวันปิดรับสมัคร">
     <div class="cdn-top">
-      <div class="cdn-l"><span class="cdn-k">${ic('clock')}รับสมัครมาตรฐาน GECC ประจำปี พ.ศ. ${DB.fy}</span><h2>${head}</h2><p>เปิดรับ ${thDate(c.open,true)} – ปิดรับ ${thDate(c.close,true)}</p><div class="cdcs">${chips}</div></div>
+      <div class="cdn-l"><span class="cdn-k">${ic('clock')}รับสมัครมาตรฐาน GECC ประจำปี พ.ศ. ${DB.fy}</span><h2>${head}</h2><p>เปิดรับ ${thDate(c.open,true)} – ปิดรับ ${thDate(c.close,true)} เวลา 16.30 น.</p><div class="cdcs">${chips}</div></div>
       <div class="cdn-n" role="timer" aria-live="off">${p.phase==='closed'?`<div class="cu"><b>0</b><span>วัน</span></div>`:`<div class="cu"><b data-cd="d">${p.d}</b><span>วัน</span></div><i>:</i><div class="cu"><b data-cd="h">${String(p.h).padStart(2,'0')}</b><span>ชั่วโมง</span></div><i>:</i><div class="cu"><b data-cd="m">${String(p.m).padStart(2,'0')}</b><span>นาที</span></div>`}</div>
     </div>
-    ${mini?'':`<div class="cdt"><div class="cdt-track"><span class="cdt-fill" style="width:${pos(p.now)}%"></span>${ms.map(([k,x,l])=>`<span class="cdt-m ${k} ${x<=p.now?'past':''}" style="left:${pos(x)}%"><i></i><b>${l}</b><em>${thDate(c[k])}</em></span>`).join('')}<span class="cdt-now" style="left:${pos(p.now)}%"><b>วันนี้</b></span></div></div>`}
+    ${mini?'':`<div class="cdt"><div class="cdt-track"><span class="cdt-fill" style="width:${pos(p.now)}%"></span>${ms.map(([k,x,l])=>`<span class="cdt-m ${k} ${x<=p.now?'past':''}" style="left:${pos(x)}%"><i></i><b>${l}</b><em>${k==='close'?`${thDate(c[k])} · 16.30 น.`:thDate(c[k])}</em></span>`).join('')}<span class="cdt-now" style="left:${pos(p.now)}%"><b>วันนี้</b></span></div></div>`}
   </section>`;
 }
 function tickCountdown(){ const els=$$('[data-cd]'); if(!els.length) return; const p=cdParts(); els.forEach(e=>{ const k=e.dataset.cd; e.textContent = k==='d'?p.d : String(k==='h'?p.h:p.m).padStart(2,'0'); }); }
